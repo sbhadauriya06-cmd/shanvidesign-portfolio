@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useNavigate } from "react-router";
 import Notebook from "../components/Notebook";
 
 /** Where each polaroid sits around the disc: card id, left, top (Figma pixels, relative to the disc). */
@@ -21,6 +22,7 @@ export default function OtherThings() {
   const [step, setStep] = useState(0);
   const [turns, setTurns] = useState(0);
   const timer = useRef<number | undefined>(undefined);
+  const navigate = useNavigate();
 
   useEffect(() => () => window.clearInterval(timer.current), []);
 
@@ -34,6 +36,8 @@ export default function OtherThings() {
       if (n > STEPS.length) {
         window.clearInterval(timer.current);
         setStep(0);
+        // Once the turn is done, open the visual compilation.
+        navigate("/other-things");
         return;
       }
       setStep(n);
@@ -60,7 +64,7 @@ export default function OtherThings() {
         <img className="other-loose other-loose-b" src="/site/card23.webp" alt="" loading="lazy" />
 
         <div className="other-cd">
-          <button type="button" className="other-disc" aria-label="Spin the CD" onClick={spin}>
+          <button type="button" className="other-disc" aria-label="Spin the CD and open other things I do" onClick={spin}>
             <img src="/site/cd.webp" alt="" loading="lazy" style={{ transform: `rotate(${-30 * turns}deg)` }} />
           </button>
           {CARDS.map(([id, x, y]) => (
