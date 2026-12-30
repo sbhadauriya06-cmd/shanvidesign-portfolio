@@ -1,17 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,700;0,800;1,400&display=swap');
-/* Homepage type, from the Figma file: DM Sans for everything small, Boska
-   for the serif. Figma's desktop serif is Bell MT, which isn't a web font, so
-   it's used only where a visitor already has it installed (see --serif). */
+/* Homepage type: DM Sans for everything small, Libre Caslon Text for the
+   headings (regular, italic and bold are loaded). */
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200;0,9..40,300;0,9..40,400;0,9..40,600;1,9..40,200&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap');
-@import url('https://api.fontshare.com/v2/css?f[]=boska@400,401,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap');
 @import 'tailwindcss';
 
 :root {
   --paper: #F8F6F2;
   --sans: 'DM Sans', system-ui, sans-serif;
-  --serif: 'Bell MT', 'Boska', Georgia, serif;
-  --serif-bell: 'Bell MT', 'Boska', Georgia, serif;
+  --serif: 'Libre Caslon Text', Georgia, serif;
+  --serif-bell: 'Libre Caslon Text', Georgia, serif;
   --name-size: 112;
   --name-tracking: -0.04em;
   --role-size: 32;
@@ -24,7 +23,7 @@
 @media (max-width: 768px), (max-aspect-ratio: 9/10) {
   :root {
     --paper: #fff;
-    --serif: 'Boska', Georgia, serif;
+    --serif: 'Libre Caslon Text', Georgia, serif;
     --name-size: 48;
     --name-tracking: 0;
     --role-size: 20;
@@ -397,7 +396,7 @@ button:focus-visible,
 }
 .work-m-card h3 {
   margin-top: 32px;
-  font: italic 400 42px / 1 'Boska', Georgia, serif;
+  font: italic 400 42px / 1 var(--serif);
 }
 .work-m-card p {
   margin-top: 14px;
